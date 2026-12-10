@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: Timetable
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/school_schedule}
+    username: ${DB_USER:school}
+    password: ${DB_PASSWORD:school-local-password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  thymeleaf:
+    cache: false
+server:
+  address: ${BIND_ADDRESS:127.0.0.1}
+  port: ${PORT:8080}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    include-message: never
+    include-stacktrace: never
+logging:
+  file:
+    name: logs/application.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 14
+  level:
+    ru.fa.schedule: INFO
+app:
+  seed-demo: ${SEED_DEMO:false}

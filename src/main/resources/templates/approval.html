@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}"><head><title>Статус заявки · Timetable</title></head><body><main class="editor">
+<div class="eyebrow">ПОДТВЕРЖДЕНИЕ ПРИНАДЛЕЖНОСТИ К ШКОЛЕ</div><h1>Статус заявки</h1><section class="card prose"><h2 th:text="${viewer.approvalStatus.label}"></h2><dl><dt>Школа</dt><dd th:text="${viewer.school.name}"></dd><dt>ФИО</dt><dd th:text="${viewer.fullName}"></dd><dt>Класс или должность</dt><dd th:text="${viewer.requestedClass}"></dd></dl>
+<p th:if="${viewer.approvalStatus.name() == 'PENDING'}">Администратор вашей школы должен проверить заявку. До подтверждения расписание, поиск и школьные справочники недоступны.</p>
+<p th:if="${viewer.approvalStatus.name() == 'REJECTED'}">Администратор школы отклонил заявку или отозвал доступ. Для уточнения обратитесь к администрации своей школы.</p><a class="button primary" th:href="@{/approval}">Проверить статус</a></section>
+</main></body></html>

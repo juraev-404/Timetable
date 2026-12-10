@@ -1,0 +1,5 @@
+<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}"><head><title>Вход · Timetable</title></head><body><main class="auth">
+<section class="card auth-card"><h1>Вход</h1><p class="muted">Войдите, чтобы посмотреть занятия или управлять расписанием.</p>
+<div class="notice error" role="alert" th:if="${param.error}">Неверный логин или пароль.</div><div class="notice success" role="status" th:if="${param.registered}">Заявка отправлена администратору школы. Войдите, чтобы проверить статус подтверждения.</div><div class="notice" th:if="${param.logout}">Вы вышли из системы.</div>
+<form class="form-stack" th:action="@{/login}" method="post"><label>Логин<input name="username" required autocomplete="username" maxlength="40" autofocus></label><label>Пароль<input name="password" type="password" required autocomplete="current-password"></label><button class="button primary" type="submit">Войти в систему →</button></form><p class="auth-bottom">Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться как ученик</a></p></section>
+</main></body></html>

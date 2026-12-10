@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}"><head><title>Регистрация · Timetable</title></head><body><main class="auth wide">
+<section class="card auth-card"><h1>Заявка на доступ</h1><p class="muted">Выберите школу и укажите свой класс или должность. Расписание станет доступно после проверки администратором этой школы.</p>
+<form class="form-stack" th:action="@{/register}" th:object="${form}" method="post">
+<ul class="notice error" role="alert" th:if="${#fields.hasAnyErrors()}"><li th:each="e : ${#fields.allErrors()}" th:text="${e}"></li></ul>
+<label>Школа<select th:field="*{schoolId}" required><option value="">Выберите школу</option><option th:each="s : ${schools}" th:value="${s.id}" th:text="${s.name}"></option></select></label>
+<label>ФИО<input th:field="*{fullName}" required maxlength="100" autocomplete="name"></label><label>Класс или должность<input th:field="*{requestedClass}" required maxlength="100" placeholder="Например, 7А или учитель математики"></label>
+<label>Логин<input th:field="*{username}" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_]{3,40}" autocomplete="username"><small>Латинские буквы, цифры и знак _</small></label>
+<label>Пароль<input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><small>От 8 символов; не более 72 байт UTF-8</small></label><label>Повторите пароль<input name="confirmPassword" type="password" required autocomplete="new-password"></label>
+<button class="button primary" type="submit" th:disabled="${schools.isEmpty()}">Отправить заявку</button></form><p class="muted" th:if="${schools.isEmpty()}">Школы пока не добавлены. Обратитесь к администратору системы.</p><p class="auth-bottom"><a th:href="@{/login}">← Вернуться ко входу</a></p></section>
+</main></body></html>

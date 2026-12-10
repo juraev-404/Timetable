@@ -1,0 +1,17 @@
+/target/
+/logs/
+/.local/
+/data/
+/.idea/
+/.tools/
+/release/
+/verification/
+/*.log
+*.iml
+.env
+
+# Local verification notes and database backups
+/VERIFICATION.md
+*.dump
+.env.*
+!.env.example

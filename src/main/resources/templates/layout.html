@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content)" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000">
+  <title th:replace="${title}">Timetable</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" th:href="@{/css/favicon.svg(v=2)}">
+  <script th:src="@{/js/theme.js}"></script><link rel="stylesheet" th:href="@{/css/app.css}"><script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержимому</a>
+<header class="site-header"><div class="header-inner">
+  <div class="header-top">
+    <nav class="app-nav" aria-label="Главная навигация">
+      <a th:if="${canUseSchool}" th:href="@{/schedule}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></svg><span>Расписание</span></a>
+      <th:block th:if="${isAdmin}">
+        <a th:href="@{/admin/directories}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Справочники</span></a>
+        <a th:href="@{/admin/users}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 21v-2a6 6 0 0 0-3-5"/></svg><span>Пользователи</span></a>
+        <a th:href="@{/admin/statistics}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18h17M8 17v-6M13 17V7M18 17V4"/></svg><span>Статистика</span></a>
+      </th:block>
+      <a th:if="${isSystemAdmin}" th:href="@{/system/schools}">Школы</a>
+      <a th:if="${viewer != null and !canUseSchool and !isSystemAdmin}" th:href="@{/approval}">Статус заявки</a>
+      <a th:if="${canUseSchool}" th:href="@{/about}"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>Об авторе</span></a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false" title="Переключить тему">
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+      </button>
+      <th:block th:if="${viewer != null}">
+        <span class="account-name" th:text="${viewer.fullName}"></span><span class="account-role" th:text="${viewer.role.label}"></span>
+        <form th:action="@{/logout}" method="post"><button class="logout" type="submit" aria-label="Выйти из системы ↗" title="Выйти из системы"><span class="logout-label">Выйти</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H4v14h5M14 8l4 4-4 4M8 12h11"/></svg></button></form>
+      </th:block>
+      <div class="guest-links" th:unless="${viewer != null}"><a th:href="@{/login}">Вход</a><a th:href="@{/register}">Регистрация</a></div>
+    </div>
+  </div>
+  <div class="header-main">
+    <a class="brand" th:href="@{/schedule}"><span>Timetable</span></a>
+    <form th:if="${canUseSchool}" class="header-search" th:action="@{/schedule}" method="get" role="search"><input type="hidden" name="view" value="all"><input type="hidden" name="mine" th:if="${viewer.role.name() == 'TEACHER'}" th:value="${filter != null ? filter.mine : true}"><div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input name="q" type="search" th:value="${filter != null ? filter.q : ''}" aria-label="Поиск по расписанию за все даты" placeholder="Предмет, учитель или класс" maxlength="100"><button class="search-clear" type="button" aria-label="Очистить поиск" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><button type="submit">Найти</button></form>
+    <span class="school-label" th:title="${viewer != null and viewer.school != null ? viewer.school.name : 'Несколько школ'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg><span th:text="${viewer != null and viewer.school != null ? viewer.school.name : 'Несколько школ'}"></span></span>
+  </div>
+</div></header>
+<div class="workspace"><div class="content" id="content">
+  <div role="status" class="notice success" th:if="${success}" th:text="${success}"></div><div role="alert" class="notice error" th:if="${error}" th:text="${error}"></div>
+  <main th:replace="${content}"></main>
+</div></div>
+<footer class="site-footer"><div><a class="footer-brand" th:href="@{/schedule}">Timetable</a><p>© 2026 · Информационно-справочная система</p><span>Курсовой проект · Финансовый университет</span></div></footer>
+</body></html>
